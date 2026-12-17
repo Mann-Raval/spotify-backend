@@ -62,7 +62,56 @@ async function createAlbum(req, res) {
     }
 }
 
+async function getAllMusics(req, res) {
+    
+    const musics = await musicModel.find().skip(1).limit(2).populate('artist').exec();
+    res.status(200).json({
+        message: 'Musics fetched successfully',
+        musics: musics.map(music => ({
+            'id': music._id,
+            'uri': music.uri,
+            'title': music.title,
+            'artist': music.artist
+        }))
+    })
+}
+
+async function getAllAlbums(req, res) {
+    const albums = await albumModel.find().select("title artist").populate('artist', "username email").populate('musics').exec();
+    res.status(200).json({
+        message: 'Albums fetched successfully',
+        albums: albums.map(album => ({
+            'id': album._id,
+            'title': album.title,
+            'musics': album.musics,
+            'artist': album.artist
+        }))
+    })
+}
+
+async function getAlbumById(req, res) {
+    const { id } = req.params;
+    const album = await albumModel.findById(id).populate('artist', "username email").populate('musics').exec();
+    if (!album) {
+        return res.status(404).json({
+            message: 'Album not found'
+        });
+    }
+    res.status(200).json({
+        message: 'Album fetched successfully',
+        album: {
+            'id': album._id,
+            'title': album.title,
+            'musics': album.musics,
+            'artist': album.artist
+        }
+    })
+}
+
 module.exports = {
     createMusic, 
-    createAlbum
+    createAlbum,
+    getAllMusics,
+    getAllAlbums,
+    getAlbumById
 };
