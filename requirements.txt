@@ -1,1 +1,1 @@
-express mongoose dotenv jsonwebtoken cookie-parser nodemon bcryptjs cors
+express mongoose dotenv jsonwebtoken cookie-parser nodemon bcryptjs cors @imagekit/nodejs multer multer-storage-imagekit
