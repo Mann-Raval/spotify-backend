@@ -44,8 +44,7 @@ async function createAlbum(req, res) {
             musics,
         });
 
-        res.status(201).j
-        son({
+        res.status(201).json({
             message: 'Album created successfully',
             album: {
                 'id': album._id,
