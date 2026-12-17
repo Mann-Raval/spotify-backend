@@ -1,1 +1,1 @@
-express mongoose dotenv jsonwebtoken cookie-parser
+express mongoose dotenv jsonwebtoken cookie-parser nodemon bcryptjs cors

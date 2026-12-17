@@ -1,12 +1,13 @@
 const userModel = require('../models/user.model');
 const jwt = require('jsonwebtoken');
+const bcrypt = require('bcryptjs');
 
 async function registerUser(req, res) {
     const { username, email, password, role = "user"} = req.body;
     
     const isUserAlreadyExist = await userModel.findOne({
         $or: [
-            { username: username },
+            { username: username },  
             { email: email }
         ]
     })
@@ -15,10 +16,12 @@ async function registerUser(req, res) {
         return res.status(409).json({ message: 'User already exists' });
     }
 
-    const user = await userMode.create({
+    const hash = await bcrypt.hash(password, 10);
+
+    const user = await userModel.create({
         username,
         email,
-        password,
+        password : hash,
         role
     })
 
@@ -41,4 +44,10 @@ async function registerUser(req, res) {
      });
 
     
+}
+
+
+
+module.exports = {
+    registerUser
 }
